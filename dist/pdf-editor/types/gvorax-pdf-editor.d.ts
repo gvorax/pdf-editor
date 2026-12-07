@@ -16,6 +16,7 @@ declare class PdfCanvasComponent implements AfterViewInit, OnChanges, OnDestroy 
     private activeShape;
     private pendingUndo;
     private isUndoRedoing;
+    private readonly keydownHandler;
     private readonly toolService;
     private readonly annotationService;
     private readonly historyService;
@@ -24,6 +25,7 @@ declare class PdfCanvasComponent implements AfterViewInit, OnChanges, OnDestroy 
     ngOnChanges(changes: SimpleChanges): void;
     private loadSavedAnnotations;
     private applyTool;
+    private attachDeleteControl;
     private markDirty;
     private onMouseDown;
     private onMouseMove;
@@ -41,6 +43,7 @@ declare class PdfCanvasComponent implements AfterViewInit, OnChanges, OnDestroy 
 
 declare class PdfRendererService {
     private readonly workerUrl;
+    private readonly wasmUrl;
     private pdfDoc;
     private pdfWorker;
     readonly pageCount: _angular_core.WritableSignal<number>;
@@ -139,6 +142,7 @@ interface ToolbarConfig {
     position?: ToolbarPosition;
     tools?: ToolType[];
     show?: boolean;
+    showSave?: boolean;
 }
 interface ZoomConfig {
     min?: number;
@@ -184,7 +188,7 @@ declare class PdfEditorComponent implements OnInit, OnChanges, OnDestroy {
     onUploadClick(): void;
     onFileSelected(e: Event): Promise<void>;
     onDrop(e: DragEvent): Promise<void>;
-    onSave(): Promise<void>;
+    save(): Promise<void>;
     onZoomIn(): void;
     onZoomOut(): void;
     onZoomReset(): void;
@@ -310,7 +314,8 @@ declare class ExportService {
 }
 
 declare const PDFJS_WORKER_URL: InjectionToken<string>;
+declare const PDFJS_WASM_URL: InjectionToken<string>;
 
-export { AnnotationService, DEFAULT_COLORS, DEFAULT_CONFIG, DEFAULT_TOOL_OPTIONS, ExportService, HistoryService, PDFJS_WORKER_URL, PdfCanvasComponent, PdfEditorComponent, PdfRendererService, PdfToolbarComponent, PdfViewerComponent, ToolService, ToolType };
+export { AnnotationService, DEFAULT_COLORS, DEFAULT_CONFIG, DEFAULT_TOOL_OPTIONS, ExportService, HistoryService, PDFJS_WASM_URL, PDFJS_WORKER_URL, PdfCanvasComponent, PdfEditorComponent, PdfRendererService, PdfToolbarComponent, PdfViewerComponent, ToolService, ToolType };
 export type { AnnotationSession, EditorConfig, EditorTheme, PageAnnotations, TextAnnotation, ToolOptions, ToolbarConfig, ToolbarPosition, ZoomConfig };
 //# sourceMappingURL=gvorax-pdf-editor.d.ts.map

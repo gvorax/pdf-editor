@@ -1,5 +1,5 @@
 import * as i0 from '@angular/core';
-import { signal, computed, Injectable, inject, Pipe, EventEmitter, Output, Input, Component, effect, ViewChild, InjectionToken, ApplicationRef, ElementRef, ViewChildren, HostListener } from '@angular/core';
+import { signal, computed, Injectable, inject, Pipe, EventEmitter, Output, Input, Component, effect, ViewChild, DOCUMENT, InjectionToken, ApplicationRef, ElementRef, ViewChildren, HostListener } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { DomSanitizer } from '@angular/platform-browser';
 
@@ -29,7 +29,7 @@ const DEFAULT_COLORS = [
 
 const DEFAULT_CONFIG = {
     theme: 'light',
-    toolbar: { position: 'top', tools: Object.values(ToolType), show: true },
+    toolbar: { position: 'top', tools: Object.values(ToolType), show: true, showSave: true },
     defaultTool: ToolType.Pen,
     defaultColor: '#e53935',
     colors: ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#8e24aa', '#000000', '#ffffff'],
@@ -98,7 +98,7 @@ const ICONS = {
     arrow: svg(`<path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`),
     line: svg(`<path d="M4 20L20 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`),
     eraser: svg(`<path d="M20 20H7L3 16l11-11 6 6-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`),
-    palette: svg(`<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/>`),
+    palette: svg(`<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5S12.5 5.5 12 3c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
     zoomIn: svg(`<circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M11 8v6M8 11h6M20 20l-3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`),
     zoomOut: svg(`<circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8 11h6M20 20l-3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`),
     undo: svg(`<path d="M3 10h11a5 5 0 0 1 0 10H9M3 10l4-4M3 10l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`),
@@ -268,18 +268,16 @@ class PdfToolbarComponent {
       <div class="pfe-divider"></div>
 
       <!-- Actions -->
-      <div class="pfe-toolbar__group">
-        <button class="pfe-action-btn pfe-action-btn--primary" title="PDF saqlash" (click)="save.emit()">
-          <span class="pfe-icon" [innerHTML]="icons.save | safeHtml"></span>
-          <span class="pfe-action-label">Saqlash</span>
-        </button>
-        <button class="pfe-action-btn" title="PDF yuklash" (click)="upload.emit()">
-          <span class="pfe-icon" [innerHTML]="icons.upload | safeHtml"></span>
-          <span class="pfe-action-label">Yuklash</span>
-        </button>
-      </div>
+      @if (config?.showSave !== false) {
+        <div class="pfe-toolbar__group">
+          <button class="pfe-action-btn pfe-action-btn--primary" title="PDF saqlash" (click)="save.emit()">
+            <span class="pfe-icon" [innerHTML]="icons.save | safeHtml"></span>
+            <span class="pfe-action-label">Saqlash</span>
+          </button>
+        </div>
+      }
     </div>
-  `, isInline: true, styles: [".pfe-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:8px 14px;background:var(--pfe-toolbar-bg, #fff);border-bottom:1px solid var(--pfe-border, #e0e0e0);box-shadow:var(--pfe-toolbar-shadow, 0 2px 8px rgba(0,0,0,.06));flex-shrink:0;z-index:20;-webkit-user-select:none;user-select:none}.pfe-toolbar--bottom{border-bottom:none;border-top:1px solid var(--pfe-border, #e0e0e0)}.pfe-toolbar--left,.pfe-toolbar--right{flex-direction:column;align-items:stretch;padding:12px 8px;border-bottom:none;height:100%;overflow-y:auto;width:60px}.pfe-toolbar--left{border-right:1px solid var(--pfe-border, #e0e0e0)}.pfe-toolbar--right{border-left:1px solid var(--pfe-border, #e0e0e0)}.pfe-toolbar__group{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.pfe-toolbar--left .pfe-toolbar__group,.pfe-toolbar--right .pfe-toolbar__group{flex-direction:column;align-items:center}.pfe-divider{width:1px;height:28px;background:var(--pfe-border, #e0e0e0);margin:0 6px;flex-shrink:0}.pfe-toolbar--left .pfe-divider,.pfe-toolbar--right .pfe-divider{width:100%;height:1px;margin:6px 0}.pfe-tool-btn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:none;border-radius:8px;background:transparent;cursor:pointer;color:var(--pfe-icon, #444);transition:background .15s,color .15s,transform .1s;padding:0;flex-shrink:0}.pfe-tool-btn:hover{background:var(--pfe-hover, #f0f4ff);color:var(--pfe-accent, #1e88e5)}.pfe-tool-btn--active{background:var(--pfe-accent, #1e88e5)!important;color:#fff!important}.pfe-tool-btn:active{transform:scale(.92)}.pfe-icon{display:flex;width:20px;height:20px;pointer-events:none}.pfe-icon svg{width:100%;height:100%}.pfe-toolbar__colors{flex-wrap:wrap;max-width:200px}.pfe-color-dot{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;flex-shrink:0;transition:transform .15s,border-color .15s}.pfe-color-dot:hover{transform:scale(1.2)}.pfe-color-dot--active{border-color:var(--pfe-accent, #1e88e5);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--pfe-accent, #1e88e5)}.pfe-color-pick{position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;cursor:pointer;color:var(--pfe-icon, #444);transition:background .15s}.pfe-color-pick:hover{background:var(--pfe-hover, #f0f4ff)}.pfe-color-pick input[type=color]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.pfe-toolbar__size{gap:8px}.pfe-label{font-size:11px;color:var(--pfe-muted, #888);white-space:nowrap}.pfe-size-val{font-size:12px;font-weight:600;min-width:18px;text-align:center;color:var(--pfe-text, #222)}.pfe-zoom-val{font-size:12px;font-weight:600;min-width:44px;text-align:center;color:var(--pfe-text, #222)}.pfe-slider{-webkit-appearance:none;appearance:none;height:4px;width:80px;border-radius:2px;background:var(--pfe-border, #e0e0e0);outline:none;cursor:pointer}.pfe-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:var(--pfe-accent, #1e88e5);cursor:pointer;transition:transform .15s}.pfe-slider::-webkit-slider-thumb:hover{transform:scale(1.2)}.pfe-action-btn{display:flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--pfe-border, #e0e0e0);border-radius:8px;background:transparent;cursor:pointer;font-size:13px;font-weight:500;color:var(--pfe-text, #333);transition:background .15s,border-color .15s,transform .1s;white-space:nowrap}.pfe-action-btn:hover{background:var(--pfe-hover, #f0f4ff);border-color:var(--pfe-accent, #1e88e5)}.pfe-action-btn:active{transform:scale(.97)}.pfe-action-btn--primary{background:var(--pfe-accent, #1e88e5);border-color:var(--pfe-accent, #1e88e5);color:#fff}.pfe-action-btn--primary:hover{background:var(--pfe-accent-hover, #1565c0)}.pfe-action-btn--danger{color:#e53935;border-color:#e53935}.pfe-action-btn--danger:hover{background:#ffebee;border-color:#e53935}.pfe-action-label{white-space:nowrap}.pfe-toolbar__pages{gap:2px}.pfe-page-indicator{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--pfe-text, #222)}.pfe-page-input{width:36px;text-align:center;border:1px solid var(--pfe-border, #e0e0e0);border-radius:6px;padding:2px 4px;font-size:12px;font-weight:600;background:transparent;color:var(--pfe-text, #222);-moz-appearance:textfield}.pfe-page-input::-webkit-inner-spin-button,.pfe-page-input::-webkit-outer-spin-button{-webkit-appearance:none}.pfe-page-input:focus{outline:none;border-color:var(--pfe-accent, #1e88e5)}.pfe-page-sep{color:var(--pfe-muted, #888);white-space:nowrap}.pfe-tool-btn:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}\n"], dependencies: [{ kind: "pipe", type: DecimalPipe, name: "number" }, { kind: "pipe", type: SafeHtmlPipe, name: "safeHtml" }] });
+  `, isInline: true, styles: [".pfe-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:8px 14px;background:var(--pfe-toolbar-bg, #fff);border-bottom:1px solid var(--pfe-border, #e0e0e0);box-shadow:var(--pfe-toolbar-shadow, 0 2px 8px rgba(0,0,0,.06));flex-shrink:0;z-index:20;-webkit-user-select:none;user-select:none}.pfe-toolbar--bottom{border-bottom:none;border-top:1px solid var(--pfe-border, #e0e0e0)}.pfe-toolbar--left,.pfe-toolbar--right{flex-direction:column;align-items:stretch;padding:12px 8px;border-bottom:none;height:100%;overflow-y:auto;width:60px}.pfe-toolbar--left{border-right:1px solid var(--pfe-border, #e0e0e0)}.pfe-toolbar--right{border-left:1px solid var(--pfe-border, #e0e0e0)}.pfe-toolbar__group{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.pfe-toolbar--left .pfe-toolbar__group,.pfe-toolbar--right .pfe-toolbar__group{flex-direction:column;align-items:center}.pfe-divider{width:1px;height:28px;background:var(--pfe-border, #e0e0e0);margin:0 6px;flex-shrink:0}.pfe-toolbar--left .pfe-divider,.pfe-toolbar--right .pfe-divider{width:100%;height:1px;margin:6px 0}.pfe-tool-btn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:none;border-radius:8px;background:transparent;cursor:pointer;color:var(--pfe-icon, #444);transition:background .15s,color .15s,transform .1s;padding:0;flex-shrink:0}.pfe-tool-btn:hover{background:var(--pfe-hover, #f0f4ff);color:var(--pfe-accent, #1e88e5)}.pfe-tool-btn--active{background:var(--pfe-accent, #1e88e5)!important;color:#fff!important}.pfe-tool-btn:active{transform:scale(.92)}.pfe-icon{display:flex;width:20px;height:20px;pointer-events:none}.pfe-icon svg{width:100%;height:100%}.pfe-toolbar__colors{flex-wrap:nowrap}.pfe-color-dot{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;flex-shrink:0;transition:transform .15s,border-color .15s}.pfe-color-dot:hover{transform:scale(1.2)}.pfe-color-dot--active{border-color:var(--pfe-accent, #1e88e5);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--pfe-accent, #1e88e5)}.pfe-color-pick{position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;cursor:pointer;color:var(--pfe-icon, #444);transition:background .15s}.pfe-color-pick:hover{background:var(--pfe-hover, #f0f4ff)}.pfe-color-pick input[type=color]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.pfe-toolbar__size{gap:8px}.pfe-label{font-size:11px;color:var(--pfe-muted, #888);white-space:nowrap}.pfe-size-val{font-size:12px;font-weight:600;min-width:18px;text-align:center;color:var(--pfe-text, #222)}.pfe-zoom-val{font-size:12px;font-weight:600;min-width:44px;text-align:center;color:var(--pfe-text, #222)}.pfe-slider{-webkit-appearance:none;appearance:none;height:4px;width:80px;border-radius:2px;background:var(--pfe-border, #e0e0e0);outline:none;cursor:pointer}.pfe-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:var(--pfe-accent, #1e88e5);cursor:pointer;transition:transform .15s}.pfe-slider::-webkit-slider-thumb:hover{transform:scale(1.2)}.pfe-action-btn{display:flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--pfe-border, #e0e0e0);border-radius:8px;background:transparent;cursor:pointer;font-size:13px;font-weight:500;color:var(--pfe-text, #333);transition:background .15s,border-color .15s,transform .1s;white-space:nowrap}.pfe-action-btn:hover{background:var(--pfe-hover, #f0f4ff);border-color:var(--pfe-accent, #1e88e5)}.pfe-action-btn:active{transform:scale(.97)}.pfe-action-btn--primary{background:var(--pfe-accent, #1e88e5);border-color:var(--pfe-accent, #1e88e5);color:#fff}.pfe-action-btn--primary:hover{background:var(--pfe-accent-hover, #1565c0)}.pfe-action-btn--danger{color:#e53935;border-color:#e53935}.pfe-action-btn--danger:hover{background:#ffebee;border-color:#e53935}.pfe-action-label{white-space:nowrap}.pfe-toolbar__pages{gap:2px}.pfe-page-indicator{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--pfe-text, #222)}.pfe-page-input{width:36px;text-align:center;border:1px solid var(--pfe-border, #e0e0e0);border-radius:6px;padding:2px 4px;font-size:12px;font-weight:600;background:transparent;color:var(--pfe-text, #222);-moz-appearance:textfield}.pfe-page-input::-webkit-inner-spin-button,.pfe-page-input::-webkit-outer-spin-button{-webkit-appearance:none}.pfe-page-input:focus{outline:none;border-color:var(--pfe-accent, #1e88e5)}.pfe-page-sep{color:var(--pfe-muted, #888);white-space:nowrap}.pfe-tool-btn:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}\n"], dependencies: [{ kind: "pipe", type: DecimalPipe, name: "number" }, { kind: "pipe", type: SafeHtmlPipe, name: "safeHtml" }] });
 }
 i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: PdfToolbarComponent, decorators: [{
             type: Component,
@@ -399,18 +397,16 @@ i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImpo
       <div class="pfe-divider"></div>
 
       <!-- Actions -->
-      <div class="pfe-toolbar__group">
-        <button class="pfe-action-btn pfe-action-btn--primary" title="PDF saqlash" (click)="save.emit()">
-          <span class="pfe-icon" [innerHTML]="icons.save | safeHtml"></span>
-          <span class="pfe-action-label">Saqlash</span>
-        </button>
-        <button class="pfe-action-btn" title="PDF yuklash" (click)="upload.emit()">
-          <span class="pfe-icon" [innerHTML]="icons.upload | safeHtml"></span>
-          <span class="pfe-action-label">Yuklash</span>
-        </button>
-      </div>
+      @if (config?.showSave !== false) {
+        <div class="pfe-toolbar__group">
+          <button class="pfe-action-btn pfe-action-btn--primary" title="PDF saqlash" (click)="save.emit()">
+            <span class="pfe-icon" [innerHTML]="icons.save | safeHtml"></span>
+            <span class="pfe-action-label">Saqlash</span>
+          </button>
+        </div>
+      }
     </div>
-  `, styles: [".pfe-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:8px 14px;background:var(--pfe-toolbar-bg, #fff);border-bottom:1px solid var(--pfe-border, #e0e0e0);box-shadow:var(--pfe-toolbar-shadow, 0 2px 8px rgba(0,0,0,.06));flex-shrink:0;z-index:20;-webkit-user-select:none;user-select:none}.pfe-toolbar--bottom{border-bottom:none;border-top:1px solid var(--pfe-border, #e0e0e0)}.pfe-toolbar--left,.pfe-toolbar--right{flex-direction:column;align-items:stretch;padding:12px 8px;border-bottom:none;height:100%;overflow-y:auto;width:60px}.pfe-toolbar--left{border-right:1px solid var(--pfe-border, #e0e0e0)}.pfe-toolbar--right{border-left:1px solid var(--pfe-border, #e0e0e0)}.pfe-toolbar__group{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.pfe-toolbar--left .pfe-toolbar__group,.pfe-toolbar--right .pfe-toolbar__group{flex-direction:column;align-items:center}.pfe-divider{width:1px;height:28px;background:var(--pfe-border, #e0e0e0);margin:0 6px;flex-shrink:0}.pfe-toolbar--left .pfe-divider,.pfe-toolbar--right .pfe-divider{width:100%;height:1px;margin:6px 0}.pfe-tool-btn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:none;border-radius:8px;background:transparent;cursor:pointer;color:var(--pfe-icon, #444);transition:background .15s,color .15s,transform .1s;padding:0;flex-shrink:0}.pfe-tool-btn:hover{background:var(--pfe-hover, #f0f4ff);color:var(--pfe-accent, #1e88e5)}.pfe-tool-btn--active{background:var(--pfe-accent, #1e88e5)!important;color:#fff!important}.pfe-tool-btn:active{transform:scale(.92)}.pfe-icon{display:flex;width:20px;height:20px;pointer-events:none}.pfe-icon svg{width:100%;height:100%}.pfe-toolbar__colors{flex-wrap:wrap;max-width:200px}.pfe-color-dot{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;flex-shrink:0;transition:transform .15s,border-color .15s}.pfe-color-dot:hover{transform:scale(1.2)}.pfe-color-dot--active{border-color:var(--pfe-accent, #1e88e5);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--pfe-accent, #1e88e5)}.pfe-color-pick{position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;cursor:pointer;color:var(--pfe-icon, #444);transition:background .15s}.pfe-color-pick:hover{background:var(--pfe-hover, #f0f4ff)}.pfe-color-pick input[type=color]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.pfe-toolbar__size{gap:8px}.pfe-label{font-size:11px;color:var(--pfe-muted, #888);white-space:nowrap}.pfe-size-val{font-size:12px;font-weight:600;min-width:18px;text-align:center;color:var(--pfe-text, #222)}.pfe-zoom-val{font-size:12px;font-weight:600;min-width:44px;text-align:center;color:var(--pfe-text, #222)}.pfe-slider{-webkit-appearance:none;appearance:none;height:4px;width:80px;border-radius:2px;background:var(--pfe-border, #e0e0e0);outline:none;cursor:pointer}.pfe-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:var(--pfe-accent, #1e88e5);cursor:pointer;transition:transform .15s}.pfe-slider::-webkit-slider-thumb:hover{transform:scale(1.2)}.pfe-action-btn{display:flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--pfe-border, #e0e0e0);border-radius:8px;background:transparent;cursor:pointer;font-size:13px;font-weight:500;color:var(--pfe-text, #333);transition:background .15s,border-color .15s,transform .1s;white-space:nowrap}.pfe-action-btn:hover{background:var(--pfe-hover, #f0f4ff);border-color:var(--pfe-accent, #1e88e5)}.pfe-action-btn:active{transform:scale(.97)}.pfe-action-btn--primary{background:var(--pfe-accent, #1e88e5);border-color:var(--pfe-accent, #1e88e5);color:#fff}.pfe-action-btn--primary:hover{background:var(--pfe-accent-hover, #1565c0)}.pfe-action-btn--danger{color:#e53935;border-color:#e53935}.pfe-action-btn--danger:hover{background:#ffebee;border-color:#e53935}.pfe-action-label{white-space:nowrap}.pfe-toolbar__pages{gap:2px}.pfe-page-indicator{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--pfe-text, #222)}.pfe-page-input{width:36px;text-align:center;border:1px solid var(--pfe-border, #e0e0e0);border-radius:6px;padding:2px 4px;font-size:12px;font-weight:600;background:transparent;color:var(--pfe-text, #222);-moz-appearance:textfield}.pfe-page-input::-webkit-inner-spin-button,.pfe-page-input::-webkit-outer-spin-button{-webkit-appearance:none}.pfe-page-input:focus{outline:none;border-color:var(--pfe-accent, #1e88e5)}.pfe-page-sep{color:var(--pfe-muted, #888);white-space:nowrap}.pfe-tool-btn:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}\n"] }]
+  `, styles: [".pfe-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:8px 14px;background:var(--pfe-toolbar-bg, #fff);border-bottom:1px solid var(--pfe-border, #e0e0e0);box-shadow:var(--pfe-toolbar-shadow, 0 2px 8px rgba(0,0,0,.06));flex-shrink:0;z-index:20;-webkit-user-select:none;user-select:none}.pfe-toolbar--bottom{border-bottom:none;border-top:1px solid var(--pfe-border, #e0e0e0)}.pfe-toolbar--left,.pfe-toolbar--right{flex-direction:column;align-items:stretch;padding:12px 8px;border-bottom:none;height:100%;overflow-y:auto;width:60px}.pfe-toolbar--left{border-right:1px solid var(--pfe-border, #e0e0e0)}.pfe-toolbar--right{border-left:1px solid var(--pfe-border, #e0e0e0)}.pfe-toolbar__group{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.pfe-toolbar--left .pfe-toolbar__group,.pfe-toolbar--right .pfe-toolbar__group{flex-direction:column;align-items:center}.pfe-divider{width:1px;height:28px;background:var(--pfe-border, #e0e0e0);margin:0 6px;flex-shrink:0}.pfe-toolbar--left .pfe-divider,.pfe-toolbar--right .pfe-divider{width:100%;height:1px;margin:6px 0}.pfe-tool-btn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:none;border-radius:8px;background:transparent;cursor:pointer;color:var(--pfe-icon, #444);transition:background .15s,color .15s,transform .1s;padding:0;flex-shrink:0}.pfe-tool-btn:hover{background:var(--pfe-hover, #f0f4ff);color:var(--pfe-accent, #1e88e5)}.pfe-tool-btn--active{background:var(--pfe-accent, #1e88e5)!important;color:#fff!important}.pfe-tool-btn:active{transform:scale(.92)}.pfe-icon{display:flex;width:20px;height:20px;pointer-events:none}.pfe-icon svg{width:100%;height:100%}.pfe-toolbar__colors{flex-wrap:nowrap}.pfe-color-dot{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;flex-shrink:0;transition:transform .15s,border-color .15s}.pfe-color-dot:hover{transform:scale(1.2)}.pfe-color-dot--active{border-color:var(--pfe-accent, #1e88e5);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--pfe-accent, #1e88e5)}.pfe-color-pick{position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;cursor:pointer;color:var(--pfe-icon, #444);transition:background .15s}.pfe-color-pick:hover{background:var(--pfe-hover, #f0f4ff)}.pfe-color-pick input[type=color]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.pfe-toolbar__size{gap:8px}.pfe-label{font-size:11px;color:var(--pfe-muted, #888);white-space:nowrap}.pfe-size-val{font-size:12px;font-weight:600;min-width:18px;text-align:center;color:var(--pfe-text, #222)}.pfe-zoom-val{font-size:12px;font-weight:600;min-width:44px;text-align:center;color:var(--pfe-text, #222)}.pfe-slider{-webkit-appearance:none;appearance:none;height:4px;width:80px;border-radius:2px;background:var(--pfe-border, #e0e0e0);outline:none;cursor:pointer}.pfe-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:var(--pfe-accent, #1e88e5);cursor:pointer;transition:transform .15s}.pfe-slider::-webkit-slider-thumb:hover{transform:scale(1.2)}.pfe-action-btn{display:flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--pfe-border, #e0e0e0);border-radius:8px;background:transparent;cursor:pointer;font-size:13px;font-weight:500;color:var(--pfe-text, #333);transition:background .15s,border-color .15s,transform .1s;white-space:nowrap}.pfe-action-btn:hover{background:var(--pfe-hover, #f0f4ff);border-color:var(--pfe-accent, #1e88e5)}.pfe-action-btn:active{transform:scale(.97)}.pfe-action-btn--primary{background:var(--pfe-accent, #1e88e5);border-color:var(--pfe-accent, #1e88e5);color:#fff}.pfe-action-btn--primary:hover{background:var(--pfe-accent-hover, #1565c0)}.pfe-action-btn--danger{color:#e53935;border-color:#e53935}.pfe-action-btn--danger:hover{background:#ffebee;border-color:#e53935}.pfe-action-label{white-space:nowrap}.pfe-toolbar__pages{gap:2px}.pfe-page-indicator{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--pfe-text, #222)}.pfe-page-input{width:36px;text-align:center;border:1px solid var(--pfe-border, #e0e0e0);border-radius:6px;padding:2px 4px;font-size:12px;font-weight:600;background:transparent;color:var(--pfe-text, #222);-moz-appearance:textfield}.pfe-page-input::-webkit-inner-spin-button,.pfe-page-input::-webkit-outer-spin-button{-webkit-appearance:none}.pfe-page-input:focus{outline:none;border-color:var(--pfe-accent, #1e88e5)}.pfe-page-sep{color:var(--pfe-muted, #888);white-space:nowrap}.pfe-tool-btn:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}\n"] }]
         }], propDecorators: { config: [{
                 type: Input
             }], zoom: [{
@@ -550,6 +546,25 @@ class PdfCanvasComponent {
     activeShape = null;
     pendingUndo = null;
     isUndoRedoing = false;
+    keydownHandler = (e) => {
+        if (e.key !== 'Delete' && e.key !== 'Backspace')
+            return;
+        const tool = this.toolService.activeTool();
+        if (tool !== ToolType.Select && tool !== ToolType.Eraser)
+            return;
+        if (!this.fc)
+            return;
+        const targets = this.fc.getActiveObjects();
+        if (!targets.length)
+            return;
+        if (targets.some((o) => o.isEditing))
+            return;
+        e.preventDefault();
+        this.markDirty();
+        targets.forEach(o => this.fc.remove(o));
+        this.fc.discardActiveObject();
+        this.fc.requestRenderAll();
+    };
     toolService = inject(ToolService);
     annotationService = inject(AnnotationService);
     historyService = inject(HistoryService);
@@ -570,12 +585,14 @@ class PdfCanvasComponent {
             selection: false,
             enableRetinaScaling: false,
         });
-        this.fc.on('object:added', () => this.persist());
+        this.fc.on('object:added', (e) => { if (e.target)
+            this.attachDeleteControl(e.target); this.persist(); });
         this.fc.on('object:modified', () => this.persist());
         this.fc.on('object:removed', () => this.persist());
         this.fc.on('mouse:down', (e) => this.onMouseDown(e));
         this.fc.on('mouse:move', (e) => this.onMouseMove(e));
         this.fc.on('mouse:up', () => this.onMouseUp());
+        document.addEventListener('keydown', this.keydownHandler);
         this.loadSavedAnnotations();
         this.applyTool(this.toolService.activeTool(), this.toolService.options());
     }
@@ -608,6 +625,7 @@ class PdfCanvasComponent {
         if (saved) {
             this.isUndoRedoing = true;
             this.fc.loadFromJSON(JSON.parse(saved)).then(() => {
+                this.fc?.getObjects().forEach(o => this.attachDeleteControl(o));
                 this.fc?.renderAll();
                 this.isUndoRedoing = false;
             });
@@ -617,9 +635,9 @@ class PdfCanvasComponent {
         if (!this.fc || !this.fab)
             return;
         this.fc.isDrawingMode = false;
-        this.fc.selection = tool === ToolType.Select;
-        const isSelect = tool === ToolType.Select;
-        this.fc.getObjects().forEach(o => o.set({ selectable: isSelect, evented: isSelect }));
+        const isInteractive = tool === ToolType.Select || tool === ToolType.Eraser;
+        this.fc.selection = isInteractive;
+        this.fc.getObjects().forEach(o => o.set({ selectable: isInteractive, evented: isInteractive }));
         switch (tool) {
             case ToolType.Pen:
                 this.fc.isDrawingMode = true;
@@ -633,16 +651,49 @@ class PdfCanvasComponent {
                 this.fc.freeDrawingBrush.color = this.toRgba(opts.color, 0.4);
                 this.fc.freeDrawingBrush.width = Math.max(opts.size * 6, 20);
                 break;
-            case ToolType.Eraser:
-                this.fc.isDrawingMode = true;
-                this.fc.freeDrawingBrush = new this.fab.PencilBrush(this.fc);
-                this.fc.freeDrawingBrush.color = 'rgba(255,255,255,1)';
-                this.fc.freeDrawingBrush.width = opts.size * 5;
-                break;
             case ToolType.Select:
+            case ToolType.Eraser:
+                this.fc.getObjects().forEach(o => this.attachDeleteControl(o));
                 this.fc.renderAll();
                 break;
         }
+    }
+    attachDeleteControl(obj) {
+        if (!this.fab || obj.__deleteAdded)
+            return;
+        obj.__deleteAdded = true;
+        const ctrl = new this.fab.Control({
+            x: 0.5,
+            y: -0.5,
+            offsetX: 16,
+            offsetY: -16,
+            cursorStyle: 'pointer',
+            mouseUpHandler: (_e, transform) => {
+                this.markDirty();
+                this.fc.remove(transform.target);
+                this.fc.requestRenderAll();
+                return true;
+            },
+            render: (ctx, left, top) => {
+                ctx.save();
+                ctx.translate(left, top);
+                ctx.fillStyle = '#e53935';
+                ctx.beginPath();
+                ctx.arc(0, 0, 10, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(-4, -4);
+                ctx.lineTo(4, 4);
+                ctx.moveTo(4, -4);
+                ctx.lineTo(-4, 4);
+                ctx.stroke();
+                ctx.restore();
+            },
+        });
+        obj.controls = { ...obj.controls, deleteControl: ctrl };
     }
     markDirty() {
         if (this.isUndoRedoing || !this.fc)
@@ -659,6 +710,7 @@ class PdfCanvasComponent {
         if (tool === ToolType.Text) {
             const tb = new this.fab.Textbox('Text', {
                 left: pt.x, top: pt.y,
+                originX: 'left', originY: 'top',
                 fontSize: opts.fontSize,
                 fill: opts.color,
                 fontFamily: opts.fontFamily,
@@ -666,7 +718,9 @@ class PdfCanvasComponent {
             });
             this.fc.add(tb);
             this.fc.setActiveObject(tb);
-            tb.enterEditing?.();
+            const itext = tb;
+            itext.enterEditing?.();
+            itext.selectAll?.();
             return;
         }
         const shapeTools = [ToolType.Rectangle, ToolType.Circle, ToolType.Arrow, ToolType.Line];
@@ -770,6 +824,7 @@ class PdfCanvasComponent {
             return;
         this.isUndoRedoing = true;
         await this.fc.loadFromJSON(JSON.parse(state));
+        this.fc.getObjects().forEach(o => this.attachDeleteControl(o));
         this.fc.renderAll();
         this.annotationService.savePageJson(this.pageIndex, state);
         this.isUndoRedoing = false;
@@ -783,6 +838,7 @@ class PdfCanvasComponent {
     getFabricCanvas() { return this.fc; }
     ngOnDestroy() {
         this.toolEffect.destroy();
+        document.removeEventListener('keydown', this.keydownHandler);
         this.fc?.dispose();
     }
     static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: PdfCanvasComponent, deps: [], target: i0.ɵɵFactoryTarget.Component });
@@ -803,13 +859,24 @@ i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImpo
                 type: Input
             }] } });
 
+function baseHref() {
+    const doc = inject(DOCUMENT);
+    return doc.querySelector('base')?.href ?? doc.baseURI ?? '/';
+}
 const PDFJS_WORKER_URL = new InjectionToken('PDFJS_WORKER_URL', {
     providedIn: 'root',
-    factory: () => '/pdf.worker.mjs',
+    factory: () => baseHref() + 'pdf.worker.mjs',
+});
+// Directory URL containing pdfjs-dist WASM files (jbig2.wasm, openjpeg.wasm, etc.)
+// Required for pdfjs-dist 5.x to decode JBIG2/CCITTFax Group-4 images.
+const PDFJS_WASM_URL = new InjectionToken('PDFJS_WASM_URL', {
+    providedIn: 'root',
+    factory: () => baseHref() + 'wasm/',
 });
 
 class PdfRendererService {
     workerUrl = inject(PDFJS_WORKER_URL);
+    wasmUrl = inject(PDFJS_WASM_URL);
     pdfDoc = null;
     pdfWorker = null;
     pageCount = signal(0, ...(ngDevMode ? [{ debugName: "pageCount" }] : /* istanbul ignore next */ []));
@@ -873,6 +940,7 @@ class PdfRendererService {
         this.pdfDoc = await pdfjsLib.getDocument({
             data: buffer,
             worker: this.pdfWorker,
+            wasmUrl: this.wasmUrl,
         }).promise;
         this.pageCount.set(this.pdfDoc.numPages);
     }
@@ -1252,7 +1320,7 @@ class PdfEditorComponent {
         if (file?.type === 'application/pdf')
             await this.loadSrc(file);
     }
-    async onSave() {
+    async save() {
         if (!this.viewerRef)
             return;
         const count = this.rendererService.pageCount();
@@ -1309,7 +1377,7 @@ class PdfEditorComponent {
                 [colors]="paletteColors"
                 [currentPage]="currentPage"
                 [pageCount]="rendererService.pageCount"
-                (save)="onSave()"
+                (save)="save()"
                 (upload)="onUploadClick()"
                 (zoomIn)="onZoomIn()"
                 (zoomOut)="onZoomOut()"
@@ -1333,7 +1401,7 @@ class PdfEditorComponent {
                 [colors]="paletteColors"
                 [currentPage]="currentPage"
                 [pageCount]="rendererService.pageCount"
-                (save)="onSave()"
+                (save)="save()"
                 (upload)="onUploadClick()"
                 (zoomIn)="onZoomIn()"
                 (zoomOut)="onZoomOut()"
@@ -1357,7 +1425,7 @@ class PdfEditorComponent {
                 [colors]="paletteColors"
                 [currentPage]="currentPage"
                 [pageCount]="rendererService.pageCount"
-                (save)="onSave()"
+                (save)="save()"
                 (upload)="onUploadClick()"
                 (zoomIn)="onZoomIn()"
                 (zoomOut)="onZoomOut()"
@@ -1381,7 +1449,7 @@ class PdfEditorComponent {
                 [colors]="paletteColors"
                 [currentPage]="currentPage"
                 [pageCount]="rendererService.pageCount"
-                (save)="onSave()"
+                (save)="save()"
                 (upload)="onUploadClick()"
                 (zoomIn)="onZoomIn()"
                 (zoomOut)="onZoomOut()"
@@ -1441,7 +1509,7 @@ i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImpo
                 [colors]="paletteColors"
                 [currentPage]="currentPage"
                 [pageCount]="rendererService.pageCount"
-                (save)="onSave()"
+                (save)="save()"
                 (upload)="onUploadClick()"
                 (zoomIn)="onZoomIn()"
                 (zoomOut)="onZoomOut()"
@@ -1465,7 +1533,7 @@ i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImpo
                 [colors]="paletteColors"
                 [currentPage]="currentPage"
                 [pageCount]="rendererService.pageCount"
-                (save)="onSave()"
+                (save)="save()"
                 (upload)="onUploadClick()"
                 (zoomIn)="onZoomIn()"
                 (zoomOut)="onZoomOut()"
@@ -1489,7 +1557,7 @@ i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImpo
                 [colors]="paletteColors"
                 [currentPage]="currentPage"
                 [pageCount]="rendererService.pageCount"
-                (save)="onSave()"
+                (save)="save()"
                 (upload)="onUploadClick()"
                 (zoomIn)="onZoomIn()"
                 (zoomOut)="onZoomOut()"
@@ -1513,7 +1581,7 @@ i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImpo
                 [colors]="paletteColors"
                 [currentPage]="currentPage"
                 [pageCount]="rendererService.pageCount"
-                (save)="onSave()"
+                (save)="save()"
                 (upload)="onUploadClick()"
                 (zoomIn)="onZoomIn()"
                 (zoomOut)="onZoomOut()"
@@ -1578,5 +1646,5 @@ i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImpo
  * Generated bundle index. Do not edit.
  */
 
-export { AnnotationService, DEFAULT_COLORS, DEFAULT_CONFIG, DEFAULT_TOOL_OPTIONS, ExportService, HistoryService, PDFJS_WORKER_URL, PdfCanvasComponent, PdfEditorComponent, PdfRendererService, PdfToolbarComponent, PdfViewerComponent, ToolService, ToolType };
+export { AnnotationService, DEFAULT_COLORS, DEFAULT_CONFIG, DEFAULT_TOOL_OPTIONS, ExportService, HistoryService, PDFJS_WASM_URL, PDFJS_WORKER_URL, PdfCanvasComponent, PdfEditorComponent, PdfRendererService, PdfToolbarComponent, PdfViewerComponent, ToolService, ToolType };
 //# sourceMappingURL=gvorax-pdf-editor.mjs.map

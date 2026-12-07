@@ -19,7 +19,7 @@ npm install @gvorax/pdf-editor fabric pdfjs-dist pdf-lib
 
 ### Configure the PDF.js worker
 
-In your `angular.json`, add the worker file to the assets of your application:
+In your `angular.json`, add the worker and WASM files to the assets of your application:
 
 ```json
 "assets": [
@@ -29,9 +29,16 @@ In your `angular.json`, add the worker file to the assets of your application:
     "glob": "pdf.worker.mjs",
     "input": "node_modules/pdfjs-dist/build/",
     "output": "/"
+  },
+  {
+    "glob": "*.wasm",
+    "input": "node_modules/pdfjs-dist/wasm/",
+    "output": "/wasm/"
   }
 ]
 ```
+
+> **Note:** The WASM files (`jbig2.wasm`, `openjpeg.wasm`, etc.) are required by pdfjs-dist 5.x to decode scanned documents that use JBIG2/CCITTFax Group-4 image compression (common in Canon/Kyocera/Ricoh scanners). Without them, such pages render as blank white.
 
 ---
 
@@ -125,6 +132,7 @@ export class AppComponent {
 | `theme` | `'light' \| 'dark' \| 'custom'` | `'light'` | Editor color theme |
 | `toolbar.position` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` | Toolbar placement |
 | `toolbar.show` | `boolean` | `true` | Show or hide the toolbar |
+| `toolbar.showSave` | `boolean` | `true` | Show or hide the Save button in the toolbar |
 | `toolbar.tools` | `ToolType[]` | all tools | Restrict which tools appear |
 | `defaultTool` | `ToolType` | `'pen'` | Active tool on load |
 | `defaultColor` | `string` | `'#e53935'` | Default drawing color |
@@ -150,7 +158,7 @@ export class AppComponent {
 | Circle | `'circle'` | Draw an ellipse |
 | Arrow | `'arrow'` | Draw an arrow |
 | Line | `'line'` | Draw a straight line |
-| Eraser | `'eraser'` | Erase drawn content |
+| Eraser | `'eraser'` | Click an annotation to select it, then click the red ✕ control or press `Delete` to remove it |
 
 ### Show only specific tools
 
@@ -221,20 +229,56 @@ config: EditorConfig = {
 | `Ctrl + Z` | Undo last annotation |
 | `Ctrl + Shift + Z` | Redo |
 | `Ctrl + Y` | Redo (alternative) |
+| `Delete` / `Backspace` | Delete selected annotation (Select or Eraser mode) |
 
 ---
 
-## Custom Worker URL
+## Triggering Save Programmatically
 
-By default the library loads the PDF.js worker from `/pdf.worker.mjs`. If you serve it from a different path, override the `PDFJS_WORKER_URL` token in your `app.config.ts`:
+Hide the toolbar's Save button and call `save()` from your own UI via `@ViewChild`:
+
+```typescript
+import { Component, ViewChild } from '@angular/core';
+import { PdfEditorComponent, EditorConfig } from '@gvorax/pdf-editor';
+
+@Component({
+  imports: [PdfEditorComponent],
+  template: `
+    <pdf-editor #editor [config]="config" style="width:100%;height:100vh;display:block;" />
+    <button (click)="editor.save()">Export PDF</button>
+  `,
+})
+export class AppComponent {
+  config: EditorConfig = {
+    toolbar: { showSave: false },
+  };
+}
+```
+
+Or call it from the component class:
+
+```typescript
+@ViewChild('editor') editor!: PdfEditorComponent;
+
+async handleSave(): Promise<void> {
+  await this.editor.save();
+}
+```
+
+---
+
+## Custom Worker / WASM URL
+
+By default the library loads the PDF.js worker from `/pdf.worker.mjs` and WASM files from `/wasm/`. Override either via injection tokens in your `app.config.ts`:
 
 ```typescript
 import { ApplicationConfig } from '@angular/core';
-import { PDFJS_WORKER_URL } from '@gvorax/pdf-editor';
+import { PDFJS_WORKER_URL, PDFJS_WASM_URL } from '@gvorax/pdf-editor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     { provide: PDFJS_WORKER_URL, useValue: '/assets/pdf.worker.mjs' },
+    { provide: PDFJS_WASM_URL,   useValue: '/assets/wasm/' },
   ],
 };
 ```
