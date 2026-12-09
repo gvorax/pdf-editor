@@ -1,5 +1,5 @@
 import {
-  Component, Input, OnChanges, OnDestroy, SimpleChanges, signal, inject, effect,
+  Component, Input, OnChanges, OnDestroy, SimpleChanges, signal, inject,
   ViewChildren, QueryList, AfterViewInit, ElementRef, ApplicationRef, Output, EventEmitter,
 } from '@angular/core';
 import { PdfCanvasComponent } from '../pdf-canvas/pdf-canvas';
@@ -121,8 +121,12 @@ export class PdfViewerComponent implements OnChanges, AfterViewInit, OnDestroy {
   readonly pages = signal<PageInfo[]>([]);
   readonly currentPage = signal(1);
 
-  constructor() {
-    effect(() => this.currentPageChange.emit(this.currentPage()));
+  // Emits directly instead of via effect(): on Angular 17–18 a parent writing a
+  // signal in response to an output emitted inside an effect throws NG0600.
+  private setCurrentPage(page: number): void {
+    if (this.currentPage() === page) return;
+    this.currentPage.set(page);
+    this.currentPageChange.emit(page);
   }
 
   private viewInitialized = false;
@@ -158,7 +162,7 @@ export class PdfViewerComponent implements OnChanges, AfterViewInit, OnDestroy {
       if (rect.top - containerTop <= this.scrollEl.clientHeight * 0.4) current = i;
       else break;
     }
-    this.currentPage.set(current + 1);
+    this.setCurrentPage(current + 1);
   }
 
   scrollToPage(pageIndex: number): void {
@@ -178,7 +182,7 @@ export class PdfViewerComponent implements OnChanges, AfterViewInit, OnDestroy {
       pageInfos.push({ index: i, width: viewport.width, height: viewport.height });
     }
     this.pages.set(pageInfos);
-    this.currentPage.set(1);
+    this.setCurrentPage(1);
 
     // Force synchronous change detection so @for canvases are in the DOM
     // before we try to render into them (setTimeout(0) is not guaranteed

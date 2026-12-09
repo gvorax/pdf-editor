@@ -4,5 +4,5 @@
     "entryFile": "src/lib/pdf-editor/index.ts"
   },
   "dest": "dist/pdf-editor",
-  "deleteDestPath": false
+  "deleteDestPath": true
 }

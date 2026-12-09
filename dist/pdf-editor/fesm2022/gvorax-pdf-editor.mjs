@@ -1,6 +1,6 @@
 import * as i0 from '@angular/core';
-import { signal, computed, Injectable, inject, Pipe, EventEmitter, Output, Input, Component, effect, ViewChild, DOCUMENT, InjectionToken, ApplicationRef, ElementRef, ViewChildren, HostListener } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+import { signal, computed, Injectable, inject, Pipe, EventEmitter, Output, Input, Component, effect, ViewChild, InjectionToken, ApplicationRef, ElementRef, ViewChildren, HostListener } from '@angular/core';
+import { DecimalPipe, DOCUMENT } from '@angular/common';
 import { DomSanitizer } from '@angular/platform-browser';
 
 var ToolType;
@@ -61,10 +61,10 @@ class ToolService {
     setFontSize(fontSize) {
         this.options.update(o => ({ ...o, fontSize }));
     }
-    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: ToolService, deps: [], target: i0.ɵɵFactoryTarget.Injectable });
-    static ɵprov = i0.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: ToolService, providedIn: 'root' });
+    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: ToolService, deps: [], target: i0.ɵɵFactoryTarget.Injectable });
+    static ɵprov = i0.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: ToolService, providedIn: 'root' });
 }
-i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: ToolService, decorators: [{
+i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: ToolService, decorators: [{
             type: Injectable,
             args: [{ providedIn: 'root' }]
         }] });
@@ -74,10 +74,10 @@ class SafeHtmlPipe {
     transform(value) {
         return this.sanitizer.bypassSecurityTrustHtml(value);
     }
-    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: SafeHtmlPipe, deps: [], target: i0.ɵɵFactoryTarget.Pipe });
-    static ɵpipe = i0.ɵɵngDeclarePipe({ minVersion: "14.0.0", version: "21.2.13", ngImport: i0, type: SafeHtmlPipe, isStandalone: true, name: "safeHtml" });
+    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: SafeHtmlPipe, deps: [], target: i0.ɵɵFactoryTarget.Pipe });
+    static ɵpipe = i0.ɵɵngDeclarePipe({ minVersion: "14.0.0", version: "21.2.27", ngImport: i0, type: SafeHtmlPipe, isStandalone: true, name: "safeHtml" });
 }
-i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: SafeHtmlPipe, decorators: [{
+i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: SafeHtmlPipe, decorators: [{
             type: Pipe,
             args: [{ name: 'safeHtml', standalone: true }]
         }] });
@@ -151,8 +151,8 @@ class PdfToolbarComponent {
         if (val >= 1 && val <= this.pageCount())
             this.goToPage.emit(val);
     }
-    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: PdfToolbarComponent, deps: [], target: i0.ɵɵFactoryTarget.Component });
-    static ɵcmp = i0.ɵɵngDeclareComponent({ minVersion: "17.0.0", version: "21.2.13", type: PdfToolbarComponent, isStandalone: true, selector: "pdf-toolbar", inputs: { config: "config", zoom: "zoom", colors: "colors", currentPage: "currentPage", pageCount: "pageCount", canUndo: "canUndo", canRedo: "canRedo" }, outputs: { save: "save", upload: "upload", zoomIn: "zoomIn", zoomOut: "zoomOut", zoomReset: "zoomReset", prevPage: "prevPage", nextPage: "nextPage", goToPage: "goToPage", undo: "undo", redo: "redo" }, ngImport: i0, template: `
+    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: PdfToolbarComponent, deps: [], target: i0.ɵɵFactoryTarget.Component });
+    static ɵcmp = i0.ɵɵngDeclareComponent({ minVersion: "17.0.0", version: "21.2.27", type: PdfToolbarComponent, isStandalone: true, selector: "pdf-toolbar", inputs: { config: "config", zoom: "zoom", colors: "colors", currentPage: "currentPage", pageCount: "pageCount", canUndo: "canUndo", canRedo: "canRedo" }, outputs: { save: "save", upload: "upload", zoomIn: "zoomIn", zoomOut: "zoomOut", zoomReset: "zoomReset", prevPage: "prevPage", nextPage: "nextPage", goToPage: "goToPage", undo: "undo", redo: "redo" }, ngImport: i0, template: `
     <div class="pfe-toolbar" [class]="'pfe-toolbar--' + (config?.position ?? 'top')">
 
       <!-- Tool buttons -->
@@ -279,7 +279,7 @@ class PdfToolbarComponent {
     </div>
   `, isInline: true, styles: [".pfe-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:8px 14px;background:var(--pfe-toolbar-bg, #fff);border-bottom:1px solid var(--pfe-border, #e0e0e0);box-shadow:var(--pfe-toolbar-shadow, 0 2px 8px rgba(0,0,0,.06));flex-shrink:0;z-index:20;-webkit-user-select:none;user-select:none}.pfe-toolbar--bottom{border-bottom:none;border-top:1px solid var(--pfe-border, #e0e0e0)}.pfe-toolbar--left,.pfe-toolbar--right{flex-direction:column;align-items:stretch;padding:12px 8px;border-bottom:none;height:100%;overflow-y:auto;width:60px}.pfe-toolbar--left{border-right:1px solid var(--pfe-border, #e0e0e0)}.pfe-toolbar--right{border-left:1px solid var(--pfe-border, #e0e0e0)}.pfe-toolbar__group{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.pfe-toolbar--left .pfe-toolbar__group,.pfe-toolbar--right .pfe-toolbar__group{flex-direction:column;align-items:center}.pfe-divider{width:1px;height:28px;background:var(--pfe-border, #e0e0e0);margin:0 6px;flex-shrink:0}.pfe-toolbar--left .pfe-divider,.pfe-toolbar--right .pfe-divider{width:100%;height:1px;margin:6px 0}.pfe-tool-btn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:none;border-radius:8px;background:transparent;cursor:pointer;color:var(--pfe-icon, #444);transition:background .15s,color .15s,transform .1s;padding:0;flex-shrink:0}.pfe-tool-btn:hover{background:var(--pfe-hover, #f0f4ff);color:var(--pfe-accent, #1e88e5)}.pfe-tool-btn--active{background:var(--pfe-accent, #1e88e5)!important;color:#fff!important}.pfe-tool-btn:active{transform:scale(.92)}.pfe-icon{display:flex;width:20px;height:20px;pointer-events:none}.pfe-icon svg{width:100%;height:100%}.pfe-toolbar__colors{flex-wrap:nowrap}.pfe-color-dot{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;flex-shrink:0;transition:transform .15s,border-color .15s}.pfe-color-dot:hover{transform:scale(1.2)}.pfe-color-dot--active{border-color:var(--pfe-accent, #1e88e5);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--pfe-accent, #1e88e5)}.pfe-color-pick{position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;cursor:pointer;color:var(--pfe-icon, #444);transition:background .15s}.pfe-color-pick:hover{background:var(--pfe-hover, #f0f4ff)}.pfe-color-pick input[type=color]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.pfe-toolbar__size{gap:8px}.pfe-label{font-size:11px;color:var(--pfe-muted, #888);white-space:nowrap}.pfe-size-val{font-size:12px;font-weight:600;min-width:18px;text-align:center;color:var(--pfe-text, #222)}.pfe-zoom-val{font-size:12px;font-weight:600;min-width:44px;text-align:center;color:var(--pfe-text, #222)}.pfe-slider{-webkit-appearance:none;appearance:none;height:4px;width:80px;border-radius:2px;background:var(--pfe-border, #e0e0e0);outline:none;cursor:pointer}.pfe-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:var(--pfe-accent, #1e88e5);cursor:pointer;transition:transform .15s}.pfe-slider::-webkit-slider-thumb:hover{transform:scale(1.2)}.pfe-action-btn{display:flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--pfe-border, #e0e0e0);border-radius:8px;background:transparent;cursor:pointer;font-size:13px;font-weight:500;color:var(--pfe-text, #333);transition:background .15s,border-color .15s,transform .1s;white-space:nowrap}.pfe-action-btn:hover{background:var(--pfe-hover, #f0f4ff);border-color:var(--pfe-accent, #1e88e5)}.pfe-action-btn:active{transform:scale(.97)}.pfe-action-btn--primary{background:var(--pfe-accent, #1e88e5);border-color:var(--pfe-accent, #1e88e5);color:#fff}.pfe-action-btn--primary:hover{background:var(--pfe-accent-hover, #1565c0)}.pfe-action-btn--danger{color:#e53935;border-color:#e53935}.pfe-action-btn--danger:hover{background:#ffebee;border-color:#e53935}.pfe-action-label{white-space:nowrap}.pfe-toolbar__pages{gap:2px}.pfe-page-indicator{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--pfe-text, #222)}.pfe-page-input{width:36px;text-align:center;border:1px solid var(--pfe-border, #e0e0e0);border-radius:6px;padding:2px 4px;font-size:12px;font-weight:600;background:transparent;color:var(--pfe-text, #222);-moz-appearance:textfield}.pfe-page-input::-webkit-inner-spin-button,.pfe-page-input::-webkit-outer-spin-button{-webkit-appearance:none}.pfe-page-input:focus{outline:none;border-color:var(--pfe-accent, #1e88e5)}.pfe-page-sep{color:var(--pfe-muted, #888);white-space:nowrap}.pfe-tool-btn:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}\n"], dependencies: [{ kind: "pipe", type: DecimalPipe, name: "number" }, { kind: "pipe", type: SafeHtmlPipe, name: "safeHtml" }] });
 }
-i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: PdfToolbarComponent, decorators: [{
+i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: PdfToolbarComponent, decorators: [{
             type: Component,
             args: [{ selector: 'pdf-toolbar', standalone: true, imports: [DecimalPipe, SafeHtmlPipe], template: `
     <div class="pfe-toolbar" [class]="'pfe-toolbar--' + (config?.position ?? 'top')">
@@ -443,6 +443,30 @@ i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImpo
                 type: Output
             }] } });
 
+const SOURCE_KEYS = new Set(['src', 'source']);
+const SAFE_SOURCE = /^(data:|blob:)/i;
+function isSafeSource(value) {
+    if (value === undefined || value === null || value === '')
+        return true;
+    return typeof value === 'string' && SAFE_SOURCE.test(value.trim());
+}
+/** Rejects Fabric JSON that would make the canvas load a resource from a remote URL. */
+function assertNoExternalSources(node) {
+    if (Array.isArray(node)) {
+        node.forEach(assertNoExternalSources);
+        return;
+    }
+    if (node === null || typeof node !== 'object')
+        return;
+    for (const [key, value] of Object.entries(node)) {
+        // Non-string values (e.g. ["https://..."]) are rejected too: the browser
+        // would stringify them into a URL when fabric assigns img.src.
+        if (SOURCE_KEYS.has(key) && !isSafeSource(value)) {
+            throw new Error('Annotation session references an external resource');
+        }
+        assertNoExternalSources(value);
+    }
+}
 class AnnotationService {
     store = new Map(); // pageIndex → Fabric JSON
     isDirty = signal(false, ...(ngDevMode ? [{ debugName: "isDirty" }] : /* istanbul ignore next */ []));
@@ -460,11 +484,25 @@ class AnnotationService {
         });
         return { pages, createdAt: Date.now() };
     }
+    /**
+     * Imports a previously exported session. The input is treated as untrusted:
+     * throws if it is malformed or references external resources (e.g. an image
+     * or pattern `src` pointing to a remote URL).
+     */
     importSession(session) {
-        this.store.clear();
-        for (const p of session.pages) {
-            this.store.set(p.pageIndex, p.fabricJson);
+        if (!session || !Array.isArray(session.pages)) {
+            throw new Error('Invalid annotation session');
         }
+        const validated = new Map();
+        for (const p of session.pages) {
+            if (!Number.isInteger(p?.pageIndex) || p.pageIndex < 0 || typeof p.fabricJson !== 'string') {
+                throw new Error('Invalid annotation page entry');
+            }
+            assertNoExternalSources(JSON.parse(p.fabricJson));
+            validated.set(p.pageIndex, p.fabricJson);
+        }
+        this.store.clear();
+        validated.forEach((json, pageIndex) => this.store.set(pageIndex, json));
         this.isDirty.set(false);
     }
     clearPage(pageIndex) {
@@ -478,10 +516,10 @@ class AnnotationService {
     hasAnnotations() {
         return this.store.size > 0;
     }
-    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: AnnotationService, deps: [], target: i0.ɵɵFactoryTarget.Injectable });
-    static ɵprov = i0.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: AnnotationService, providedIn: 'root' });
+    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: AnnotationService, deps: [], target: i0.ɵɵFactoryTarget.Injectable });
+    static ɵprov = i0.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: AnnotationService, providedIn: 'root' });
 }
-i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: AnnotationService, decorators: [{
+i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: AnnotationService, decorators: [{
             type: Injectable,
             args: [{ providedIn: 'root' }]
         }] });
@@ -525,10 +563,10 @@ class HistoryService {
         this.canUndo.set(false);
         this.canRedo.set(false);
     }
-    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: HistoryService, deps: [], target: i0.ɵɵFactoryTarget.Injectable });
-    static ɵprov = i0.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: HistoryService, providedIn: 'root' });
+    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: HistoryService, deps: [], target: i0.ɵɵFactoryTarget.Injectable });
+    static ɵprov = i0.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: HistoryService, providedIn: 'root' });
 }
-i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: HistoryService, decorators: [{
+i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: HistoryService, decorators: [{
             type: Injectable,
             args: [{ providedIn: 'root' }]
         }] });
@@ -623,8 +661,17 @@ class PdfCanvasComponent {
     loadSavedAnnotations() {
         const saved = this.annotationService.getPageJson(this.pageIndex);
         if (saved) {
+            let parsed;
+            try {
+                parsed = JSON.parse(saved);
+                // AnnotationService.savePageJson is public, so re-check at the sink.
+                assertNoExternalSources(parsed);
+            }
+            catch {
+                return;
+            }
             this.isUndoRedoing = true;
-            this.fc.loadFromJSON(JSON.parse(saved)).then(() => {
+            this.fc.loadFromJSON(parsed).then(() => {
                 this.fc?.getObjects().forEach(o => this.attachDeleteControl(o));
                 this.fc?.renderAll();
                 this.isUndoRedoing = false;
@@ -841,10 +888,10 @@ class PdfCanvasComponent {
         document.removeEventListener('keydown', this.keydownHandler);
         this.fc?.dispose();
     }
-    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: PdfCanvasComponent, deps: [], target: i0.ɵɵFactoryTarget.Component });
-    static ɵcmp = i0.ɵɵngDeclareComponent({ minVersion: "14.0.0", version: "21.2.13", type: PdfCanvasComponent, isStandalone: true, selector: "pdf-canvas", inputs: { pageIndex: "pageIndex", width: "width", height: "height" }, host: { classAttribute: "pdf-annotation-host" }, viewQueries: [{ propertyName: "canvasRef", first: true, predicate: ["fabricCanvas"], descendants: true }], usesOnChanges: true, ngImport: i0, template: `<canvas #fabricCanvas></canvas>`, isInline: true, styles: [":host.pdf-annotation-host{position:absolute;inset:0;pointer-events:all}canvas{display:block}\n"] });
+    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: PdfCanvasComponent, deps: [], target: i0.ɵɵFactoryTarget.Component });
+    static ɵcmp = i0.ɵɵngDeclareComponent({ minVersion: "14.0.0", version: "21.2.27", type: PdfCanvasComponent, isStandalone: true, selector: "pdf-canvas", inputs: { pageIndex: "pageIndex", width: "width", height: "height" }, host: { classAttribute: "pdf-annotation-host" }, viewQueries: [{ propertyName: "canvasRef", first: true, predicate: ["fabricCanvas"], descendants: true }], usesOnChanges: true, ngImport: i0, template: `<canvas #fabricCanvas></canvas>`, isInline: true, styles: [":host.pdf-annotation-host{position:absolute;inset:0;pointer-events:all}canvas{display:block}\n"] });
 }
-i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: PdfCanvasComponent, decorators: [{
+i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: PdfCanvasComponent, decorators: [{
             type: Component,
             args: [{ selector: 'pdf-canvas', standalone: true, template: `<canvas #fabricCanvas></canvas>`, host: { class: 'pdf-annotation-host' }, styles: [":host.pdf-annotation-host{position:absolute;inset:0;pointer-events:all}canvas{display:block}\n"] }]
         }], propDecorators: { canvasRef: [{
@@ -868,81 +915,122 @@ const PDFJS_WORKER_URL = new InjectionToken('PDFJS_WORKER_URL', {
     factory: () => baseHref() + 'pdf.worker.mjs',
 });
 // Directory URL containing pdfjs-dist WASM files (jbig2.wasm, openjpeg.wasm, etc.)
-// Required for pdfjs-dist 5.x to decode JBIG2/CCITTFax Group-4 images.
+// Required for pdfjs-dist 5.x+ to decode JBIG2/CCITTFax Group-4 images.
 const PDFJS_WASM_URL = new InjectionToken('PDFJS_WASM_URL', {
     providedIn: 'root',
     factory: () => baseHref() + 'wasm/',
 });
 
+const ALLOWED_URL_PROTOCOLS = new Set(['http:', 'https:', 'blob:', 'data:']);
+/** Thrown internally when a newer load or destroy() supersedes the current one. */
+class LoadSupersededError extends Error {
+}
 class PdfRendererService {
     workerUrl = inject(PDFJS_WORKER_URL);
     wasmUrl = inject(PDFJS_WASM_URL);
+    document = inject(DOCUMENT);
     pdfDoc = null;
     pdfWorker = null;
+    // pdfjs does not terminate a Worker passed in as `port`, so we own it.
+    workerPort = null;
+    // Incremented on every load/destroy so a slower, older load can't win a race.
+    loadSeq = 0;
     pageCount = signal(0, ...(ngDevMode ? [{ debugName: "pageCount" }] : /* istanbul ignore next */ []));
     isLoading = signal(false, ...(ngDevMode ? [{ debugName: "isLoading" }] : /* istanbul ignore next */ []));
     error = signal(null, ...(ngDevMode ? [{ debugName: "error" }] : /* istanbul ignore next */ []));
     async loadFromFile(file) {
-        this.isLoading.set(true);
-        this.error.set(null);
-        try {
+        await this._run(async (check) => {
             const buffer = await file.arrayBuffer();
-            await this._load(buffer);
-        }
-        catch (e) {
-            this.error.set(e.message);
-        }
-        finally {
-            this.isLoading.set(false);
-        }
+            check();
+            await this._load(buffer, check);
+        });
     }
     async loadFromUrl(url) {
-        this.isLoading.set(true);
-        this.error.set(null);
-        try {
-            const resp = await fetch(url);
+        await this._run(async (check) => {
+            const resolved = new URL(url, this.document.baseURI);
+            if (!ALLOWED_URL_PROTOCOLS.has(resolved.protocol)) {
+                throw new Error(`Unsupported URL protocol: ${resolved.protocol}`);
+            }
+            const resp = await fetch(resolved.href);
+            check();
+            if (!resp.ok) {
+                throw new Error(`Failed to load PDF (HTTP ${resp.status})`);
+            }
             const buffer = await resp.arrayBuffer();
-            await this._load(buffer);
-        }
-        catch (e) {
-            this.error.set(e.message);
-        }
-        finally {
-            this.isLoading.set(false);
-        }
+            check();
+            await this._load(buffer, check);
+        });
     }
     async loadFromArrayBuffer(buffer) {
+        await this._run(check => this._load(buffer, check));
+    }
+    async _run(task) {
+        const seq = ++this.loadSeq;
+        const isCurrent = () => seq === this.loadSeq;
+        const check = () => {
+            if (!isCurrent())
+                throw new LoadSupersededError();
+        };
         this.isLoading.set(true);
         this.error.set(null);
         try {
-            await this._load(buffer);
+            await task(check);
         }
         catch (e) {
-            this.error.set(e.message);
+            // A superseded load is a silent cancel: it must not touch shared state.
+            if (isCurrent() && !(e instanceof LoadSupersededError)) {
+                this.error.set(e instanceof Error ? e.message : String(e));
+            }
         }
         finally {
-            this.isLoading.set(false);
+            if (isCurrent())
+                this.isLoading.set(false);
         }
     }
-    async _load(buffer) {
-        if (this.pdfDoc) {
-            await this.pdfDoc.destroy();
-            this.pdfDoc = null;
-        }
-        if (this.pdfWorker) {
-            this.pdfWorker.destroy();
-            this.pdfWorker = null;
-        }
+    async _load(buffer, check) {
+        await this._release();
+        check();
         // Dynamic import — prevents Vite from bundling pdfjs-dist during optimization
         const pdfjsLib = await import('pdfjs-dist');
+        check();
         const port = new Worker(this.workerUrl, { type: 'module' });
-        this.pdfWorker = pdfjsLib.PDFWorker.create({ port });
-        this.pdfDoc = await pdfjsLib.getDocument({
+        const worker = pdfjsLib.PDFWorker.create({ port });
+        this.workerPort = port;
+        this.pdfWorker = worker;
+        const doc = await pdfjsLib.getDocument({
             data: buffer,
-            worker: this.pdfWorker,
+            worker,
             wasmUrl: this.wasmUrl,
+            // Security hardening: never render XFA forms from untrusted PDFs.
+            enableXfa: false,
         }).promise;
-        this.pageCount.set(this.pdfDoc.numPages);
+        try {
+            check();
+        }
+        catch (e) {
+            // Superseded while parsing — the newer load already released our worker.
+            await doc.loadingTask.destroy();
+            throw e;
+        }
+        this.pdfDoc = doc;
+        this.pageCount.set(doc.numPages);
+    }
+    async _release() {
+        const doc = this.pdfDoc;
+        const worker = this.pdfWorker;
+        const port = this.workerPort;
+        this.pdfDoc = null;
+        this.pdfWorker = null;
+        this.workerPort = null;
+        this.pageCount.set(0);
+        try {
+            if (doc)
+                await doc.loadingTask.destroy();
+        }
+        finally {
+            worker?.destroy();
+            port?.terminate();
+        }
     }
     async getPage(pageNumber) {
         if (!this.pdfDoc)
@@ -961,20 +1049,15 @@ class PdfRendererService {
         return this.pdfDoc;
     }
     async destroy() {
-        if (this.pdfDoc) {
-            await this.pdfDoc.destroy();
-            this.pdfDoc = null;
-            this.pageCount.set(0);
-        }
-        if (this.pdfWorker) {
-            this.pdfWorker.destroy();
-            this.pdfWorker = null;
-        }
+        this.loadSeq++;
+        this.isLoading.set(false);
+        this.error.set(null);
+        await this._release();
     }
-    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: PdfRendererService, deps: [], target: i0.ɵɵFactoryTarget.Injectable });
-    static ɵprov = i0.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: PdfRendererService, providedIn: 'root' });
+    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: PdfRendererService, deps: [], target: i0.ɵɵFactoryTarget.Injectable });
+    static ɵprov = i0.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: PdfRendererService, providedIn: 'root' });
 }
-i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: PdfRendererService, decorators: [{
+i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: PdfRendererService, decorators: [{
             type: Injectable,
             args: [{ providedIn: 'root' }]
         }] });
@@ -991,8 +1074,13 @@ class PdfViewerComponent {
     el = inject(ElementRef);
     pages = signal([], ...(ngDevMode ? [{ debugName: "pages" }] : /* istanbul ignore next */ []));
     currentPage = signal(1, ...(ngDevMode ? [{ debugName: "currentPage" }] : /* istanbul ignore next */ []));
-    constructor() {
-        effect(() => this.currentPageChange.emit(this.currentPage()));
+    // Emits directly instead of via effect(): on Angular 17–18 a parent writing a
+    // signal in response to an output emitted inside an effect throws NG0600.
+    setCurrentPage(page) {
+        if (this.currentPage() === page)
+            return;
+        this.currentPage.set(page);
+        this.currentPageChange.emit(page);
     }
     viewInitialized = false;
     scrollEl = null;
@@ -1026,7 +1114,7 @@ class PdfViewerComponent {
             else
                 break;
         }
-        this.currentPage.set(current + 1);
+        this.setCurrentPage(current + 1);
     }
     scrollToPage(pageIndex) {
         const el = this.pageWrappers.toArray()[pageIndex]?.nativeElement;
@@ -1044,7 +1132,7 @@ class PdfViewerComponent {
             pageInfos.push({ index: i, width: viewport.width, height: viewport.height });
         }
         this.pages.set(pageInfos);
-        this.currentPage.set(1);
+        this.setCurrentPage(1);
         // Force synchronous change detection so @for canvases are in the DOM
         // before we try to render into them (setTimeout(0) is not guaranteed
         // to run after Angular's signal-based update flushes).
@@ -1060,8 +1148,8 @@ class PdfViewerComponent {
     getPageCanvas(pageIndex) {
         return this.renderCanvases.toArray()[pageIndex]?.nativeElement;
     }
-    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: PdfViewerComponent, deps: [], target: i0.ɵɵFactoryTarget.Component });
-    static ɵcmp = i0.ɵɵngDeclareComponent({ minVersion: "17.0.0", version: "21.2.13", type: PdfViewerComponent, isStandalone: true, selector: "pdf-viewer", inputs: { scale: "scale", pageGap: "pageGap" }, outputs: { currentPageChange: "currentPageChange" }, viewQueries: [{ propertyName: "renderCanvases", predicate: ["renderCanvas"], descendants: true }, { propertyName: "pageWrappers", predicate: ["pageWrapper"], descendants: true }, { propertyName: "canvasComps", predicate: PdfCanvasComponent, descendants: true }], usesOnChanges: true, ngImport: i0, template: `
+    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: PdfViewerComponent, deps: [], target: i0.ɵɵFactoryTarget.Component });
+    static ɵcmp = i0.ɵɵngDeclareComponent({ minVersion: "17.0.0", version: "21.2.27", type: PdfViewerComponent, isStandalone: true, selector: "pdf-viewer", inputs: { scale: "scale", pageGap: "pageGap" }, outputs: { currentPageChange: "currentPageChange" }, viewQueries: [{ propertyName: "renderCanvases", predicate: ["renderCanvas"], descendants: true }, { propertyName: "pageWrappers", predicate: ["pageWrapper"], descendants: true }, { propertyName: "canvasComps", predicate: PdfCanvasComponent, descendants: true }], usesOnChanges: true, ngImport: i0, template: `
     <div class="pdf-pages-container">
       @for (page of pages(); track page.index) {
         <div
@@ -1092,7 +1180,7 @@ class PdfViewerComponent {
     </div>
   `, isInline: true, styles: [".pdf-pages-container{display:flex;flex-direction:column;align-items:center;padding:24px;min-height:100%}.pdf-page-wrapper{position:relative;box-shadow:var(--pfe-page-shadow, 0 4px 24px rgba(0,0,0,.18));border-radius:var(--pfe-page-radius, 4px);overflow:hidden;background:#fff;flex-shrink:0}.pdf-render-canvas{display:block;width:100%;height:100%}pdf-canvas{position:absolute;inset:0}.pdf-loading{display:flex;flex-direction:column;align-items:center;gap:12px;padding:48px;color:var(--pfe-muted, #888)}.pdf-spinner{width:40px;height:40px;border:3px solid var(--pfe-accent, #1e88e5);border-top-color:transparent;border-radius:50%;animation:pfe-spin .8s linear infinite}@keyframes pfe-spin{to{transform:rotate(360deg)}}.pdf-error{padding:24px;color:#e53935;background:#ffebee;border-radius:8px;margin:24px}\n"], dependencies: [{ kind: "component", type: PdfCanvasComponent, selector: "pdf-canvas", inputs: ["pageIndex", "width", "height"] }] });
 }
-i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: PdfViewerComponent, decorators: [{
+i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: PdfViewerComponent, decorators: [{
             type: Component,
             args: [{ selector: 'pdf-viewer', standalone: true, imports: [PdfCanvasComponent], template: `
     <div class="pdf-pages-container">
@@ -1124,7 +1212,7 @@ i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImpo
       }
     </div>
   `, styles: [".pdf-pages-container{display:flex;flex-direction:column;align-items:center;padding:24px;min-height:100%}.pdf-page-wrapper{position:relative;box-shadow:var(--pfe-page-shadow, 0 4px 24px rgba(0,0,0,.18));border-radius:var(--pfe-page-radius, 4px);overflow:hidden;background:#fff;flex-shrink:0}.pdf-render-canvas{display:block;width:100%;height:100%}pdf-canvas{position:absolute;inset:0}.pdf-loading{display:flex;flex-direction:column;align-items:center;gap:12px;padding:48px;color:var(--pfe-muted, #888)}.pdf-spinner{width:40px;height:40px;border:3px solid var(--pfe-accent, #1e88e5);border-top-color:transparent;border-radius:50%;animation:pfe-spin .8s linear infinite}@keyframes pfe-spin{to{transform:rotate(360deg)}}.pdf-error{padding:24px;color:#e53935;background:#ffebee;border-radius:8px;margin:24px}\n"] }]
-        }], ctorParameters: () => [], propDecorators: { scale: [{
+        }], propDecorators: { scale: [{
                 type: Input
             }], pageGap: [{
                 type: Input
@@ -1190,10 +1278,10 @@ class ExportService {
         a.click();
         URL.revokeObjectURL(url);
     }
-    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: ExportService, deps: [], target: i0.ɵɵFactoryTarget.Injectable });
-    static ɵprov = i0.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: ExportService, providedIn: 'root' });
+    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: ExportService, deps: [], target: i0.ɵɵFactoryTarget.Injectable });
+    static ɵprov = i0.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: ExportService, providedIn: 'root' });
 }
-i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: ExportService, decorators: [{
+i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: ExportService, decorators: [{
             type: Injectable,
             args: [{ providedIn: 'root' }]
         }] });
@@ -1245,7 +1333,10 @@ class PdfEditorComponent {
         };
         if (this.cfg.cssVars && Object.keys(this.cfg.cssVars).length) {
             const el = this.hostEl.nativeElement;
-            Object.entries(this.cfg.cssVars).forEach(([k, v]) => el.style.setProperty(k, v));
+            // Only CSS custom properties (--*) are applied; arbitrary properties are ignored.
+            Object.entries(this.cfg.cssVars)
+                .filter(([k]) => k.startsWith('--'))
+                .forEach(([k, v]) => el.style.setProperty(k, v));
         }
         if (this.cfg.colors?.length)
             this.paletteColors.set(this.cfg.colors);
@@ -1363,8 +1454,8 @@ class PdfEditorComponent {
         this.viewerRef?.scrollToPage(clamped - 1);
     }
     ngOnDestroy() { this.rendererService.destroy(); }
-    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: PdfEditorComponent, deps: [], target: i0.ɵɵFactoryTarget.Component });
-    static ɵcmp = i0.ɵɵngDeclareComponent({ minVersion: "17.0.0", version: "21.2.13", type: PdfEditorComponent, isStandalone: true, selector: "pdf-editor", inputs: { config: "config", src: "src" }, host: { listeners: { "document:keydown": "onKeydown($event)" } }, viewQueries: [{ propertyName: "viewerRef", first: true, predicate: ["viewer"], descendants: true }, { propertyName: "fileInputRef", first: true, predicate: ["fileInput"], descendants: true }], usesOnChanges: true, ngImport: i0, template: `
+    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: PdfEditorComponent, deps: [], target: i0.ɵɵFactoryTarget.Component });
+    static ɵcmp = i0.ɵɵngDeclareComponent({ minVersion: "17.0.0", version: "21.2.27", type: PdfEditorComponent, isStandalone: true, selector: "pdf-editor", inputs: { config: "config", src: "src" }, host: { listeners: { "document:keydown": "onKeydown($event)" } }, viewQueries: [{ propertyName: "viewerRef", first: true, predicate: ["viewer"], descendants: true }, { propertyName: "fileInputRef", first: true, predicate: ["fileInput"], descendants: true }], usesOnChanges: true, ngImport: i0, template: `
     <div class="pfe-host" [class]="'pfe-theme--' + cfg.theme">
 
       @if (cfg.toolbar.show !== false) {
@@ -1494,7 +1585,7 @@ class PdfEditorComponent {
     </div>
   `, isInline: true, styles: [":host{display:block;font-family:var(--pfe-font, Inter, system-ui, sans-serif);--pfe-bg: #f4f6f8;--pfe-toolbar-bg: #ffffff;--pfe-toolbar-shadow: 0 1px 4px rgba(0,0,0,.08);--pfe-border: #e2e8f0;--pfe-accent: #1e88e5;--pfe-accent-hover: #1565c0;--pfe-hover: #eff6ff;--pfe-text: #1a202c;--pfe-muted: #718096;--pfe-icon: #4a5568;--pfe-page-shadow: 0 4px 20px rgba(0,0,0,.12);--pfe-page-radius: 6px}:host-context(.pfe-theme--dark),.pfe-theme--dark{--pfe-bg: #0f172a;--pfe-toolbar-bg: #1e293b;--pfe-toolbar-shadow: 0 2px 12px rgba(0,0,0,.4);--pfe-border: #334155;--pfe-accent: #38bdf8;--pfe-accent-hover: #0284c7;--pfe-hover: #1e3a5f;--pfe-text: #e2e8f0;--pfe-muted: #94a3b8;--pfe-icon: #cbd5e1;--pfe-page-shadow: 0 4px 32px rgba(0,0,0,.5)}.pfe-host{display:flex;width:100%;height:100%;background:var(--pfe-bg);overflow:hidden;position:relative}.pfe-with-toolbar{display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden}.pfe-toolbar-bottom{flex-direction:column-reverse}.pfe-with-sidebar{display:flex;flex-direction:row;width:100%;height:100%;overflow:hidden}.pfe-sidebar-right{flex-direction:row-reverse}.pfe-viewer-wrap{flex:1;overflow:auto;min-height:0;min-width:0}.pfe-viewer-wrap--full{width:100%;height:100%}.pfe-dropzone{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--pfe-bg);cursor:pointer;z-index:10}.pfe-dropzone__card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:56px 72px;border:2px dashed var(--pfe-border);border-radius:20px;transition:border-color .2s,background .2s}.pfe-dropzone:hover .pfe-dropzone__card{border-color:var(--pfe-accent);background:var(--pfe-hover)}.pfe-dropzone__icon{width:72px;height:72px;color:var(--pfe-accent)}.pfe-dropzone__icon svg{width:100%;height:100%}.pfe-dropzone__title{font-size:18px;font-weight:600;color:var(--pfe-text);margin:0}.pfe-dropzone__hint{font-size:14px;color:var(--pfe-muted);margin:0}.pfe-dropzone__link{color:var(--pfe-accent);font-weight:500;text-decoration:underline}.pfe-loader{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#fffc;z-index:20;color:var(--pfe-muted);font-size:14px}.pfe-spinner{width:44px;height:44px;border:3px solid var(--pfe-border);border-top-color:var(--pfe-accent);border-radius:50%;animation:pfe-spin .8s linear infinite}@keyframes pfe-spin{to{transform:rotate(360deg)}}\n"], dependencies: [{ kind: "component", type: PdfToolbarComponent, selector: "pdf-toolbar", inputs: ["config", "zoom", "colors", "currentPage", "pageCount", "canUndo", "canRedo"], outputs: ["save", "upload", "zoomIn", "zoomOut", "zoomReset", "prevPage", "nextPage", "goToPage", "undo", "redo"] }, { kind: "component", type: PdfViewerComponent, selector: "pdf-viewer", inputs: ["scale", "pageGap"], outputs: ["currentPageChange"] }, { kind: "pipe", type: SafeHtmlPipe, name: "safeHtml" }] });
 }
-i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.13", ngImport: i0, type: PdfEditorComponent, decorators: [{
+i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.2.27", ngImport: i0, type: PdfEditorComponent, decorators: [{
             type: Component,
             args: [{ selector: 'pdf-editor', standalone: true, imports: [PdfToolbarComponent, PdfViewerComponent, SafeHtmlPipe], template: `
     <div class="pfe-host" [class]="'pfe-theme--' + cfg.theme">

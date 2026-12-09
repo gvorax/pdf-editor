@@ -4,7 +4,7 @@ import {
 } from '@angular/core';
 import type * as FabricType from 'fabric';
 import { ToolService } from '../../services/tool.service';
-import { AnnotationService } from '../../services/annotation.service';
+import { AnnotationService, assertNoExternalSources } from '../../services/annotation.service';
 import { HistoryService } from '../../services/history.service';
 import { ToolOptions, ToolType } from '../../models';
 
@@ -114,8 +114,16 @@ export class PdfCanvasComponent implements AfterViewInit, OnChanges, OnDestroy {
   private loadSavedAnnotations(): void {
     const saved = this.annotationService.getPageJson(this.pageIndex);
     if (saved) {
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(saved);
+        // AnnotationService.savePageJson is public, so re-check at the sink.
+        assertNoExternalSources(parsed);
+      } catch {
+        return;
+      }
       this.isUndoRedoing = true;
-      this.fc!.loadFromJSON(JSON.parse(saved)).then(() => {
+      this.fc!.loadFromJSON(parsed as Record<string, unknown>).then(() => {
         this.fc?.getObjects().forEach(o => this.attachDeleteControl(o));
         this.fc?.renderAll();
         this.isUndoRedoing = false;

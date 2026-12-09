@@ -44,15 +44,20 @@ declare class PdfCanvasComponent implements AfterViewInit, OnChanges, OnDestroy 
 declare class PdfRendererService {
     private readonly workerUrl;
     private readonly wasmUrl;
+    private readonly document;
     private pdfDoc;
     private pdfWorker;
+    private workerPort;
+    private loadSeq;
     readonly pageCount: _angular_core.WritableSignal<number>;
     readonly isLoading: _angular_core.WritableSignal<boolean>;
     readonly error: _angular_core.WritableSignal<string | null>;
     loadFromFile(file: File): Promise<void>;
     loadFromUrl(url: string): Promise<void>;
     loadFromArrayBuffer(buffer: ArrayBuffer): Promise<void>;
+    private _run;
     private _load;
+    private _release;
     getPage(pageNumber: number): Promise<PDFPageProxy>;
     renderPage(pageNumber: number, canvas: HTMLCanvasElement, scale?: number): Promise<{
         width: number;
@@ -81,7 +86,7 @@ declare class PdfViewerComponent implements OnChanges, AfterViewInit, OnDestroy 
     private readonly el;
     readonly pages: _angular_core.WritableSignal<PageInfo[]>;
     readonly currentPage: _angular_core.WritableSignal<number>;
-    constructor();
+    private setCurrentPage;
     private viewInitialized;
     private scrollEl;
     private readonly scrollHandler;
@@ -293,6 +298,11 @@ declare class AnnotationService {
     savePageJson(pageIndex: number, json: string): void;
     getPageJson(pageIndex: number): string | null;
     exportSession(): AnnotationSession;
+    /**
+     * Imports a previously exported session. The input is treated as untrusted:
+     * throws if it is malformed or references external resources (e.g. an image
+     * or pattern `src` pointing to a remote URL).
+     */
     importSession(session: AnnotationSession): void;
     clearPage(pageIndex: number): void;
     clearAll(): void;

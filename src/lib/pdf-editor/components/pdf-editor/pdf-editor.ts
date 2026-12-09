@@ -309,7 +309,10 @@ export class PdfEditorComponent implements OnInit, OnChanges, OnDestroy {
 
     if (this.cfg.cssVars && Object.keys(this.cfg.cssVars).length) {
       const el = this.hostEl.nativeElement as HTMLElement;
-      Object.entries(this.cfg.cssVars).forEach(([k, v]) => el.style.setProperty(k, v));
+      // Only CSS custom properties (--*) are applied; arbitrary properties are ignored.
+      Object.entries(this.cfg.cssVars)
+        .filter(([k]) => k.startsWith('--'))
+        .forEach(([k, v]) => el.style.setProperty(k, v));
     }
 
     if (this.cfg.colors?.length) this.paletteColors.set(this.cfg.colors);

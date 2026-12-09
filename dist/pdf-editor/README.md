@@ -7,9 +7,12 @@ An Angular library for viewing and annotating PDF files. Supports freehand drawi
 ## Requirements
 
 - Angular **17** or higher
-- `fabric` ≥ 6.0.0
-- `pdfjs-dist` ≥ 4.0.0
+- `fabric` ≥ 7.4.0
+- `pdfjs-dist` ≥ 6.2.108
 - `pdf-lib` ≥ 1.0.0
+- Browsers supported by pdfjs-dist 6 (uses `Promise.withResolvers`: Chrome 119+, Firefox 121+, Safari 17.4+)
+
+> **Security:** this library supports Angular 17+, but Angular's own security fixes depend on the Angular version your app runs. Use the latest patch release of your Angular major (on 21.x: 21.2.20 or newer). Angular 17–19 no longer receive upstream security patches.
 
 ## Installation
 
@@ -38,7 +41,7 @@ In your `angular.json`, add the worker and WASM files to the assets of your appl
 ]
 ```
 
-> **Note:** The WASM files (`jbig2.wasm`, `openjpeg.wasm`, etc.) are required by pdfjs-dist 5.x to decode scanned documents that use JBIG2/CCITTFax Group-4 image compression (common in Canon/Kyocera/Ricoh scanners). Without them, such pages render as blank white.
+> **Note:** The WASM files (`jbig2.wasm`, `openjpeg.wasm`, etc.) are required by pdfjs-dist (5.x+) to decode scanned documents that use JBIG2/CCITTFax Group-4 image compression (common in Canon/Kyocera/Ricoh scanners). Without them, such pages render as blank white.
 
 ---
 
@@ -78,6 +81,8 @@ export class AppComponent {
   url = 'https://example.com/document.pdf';
 }
 ```
+
+> **Security:** only `http:`, `https:`, `blob:` and `data:` URLs are accepted, and non-2xx responses are reported as errors. Do not bind `[src]` directly to untrusted user input (e.g. a query parameter).
 
 Or trigger loading from a button using a `@ViewChild` reference:
 
@@ -142,7 +147,7 @@ export class AppComponent {
 | `zoom.max` | `number` | `3` | Maximum zoom level |
 | `zoom.step` | `number` | `0.25` | Zoom step on each click |
 | `pageGap` | `number` | `16` | Gap between pages in px |
-| `cssVars` | `Record<string, string>` | `{}` | Override CSS variables (use with `theme: 'custom'`) |
+| `cssVars` | `Record<string, string>` | `{}` | Override CSS variables (use with `theme: 'custom'`). Only custom properties (keys starting with `--`) are applied |
 
 ---
 
